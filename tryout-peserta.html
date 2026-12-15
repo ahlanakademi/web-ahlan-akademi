@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tryout Peserta - Ahlan Akademi</title>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@500;600;700&family=Noto+Naskh+Arabic:wght@400;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F7FDFF;--sea:#148499;--deep:#0C5E6E;--sky:#53BCD3;--sun:#F89210;--ink:#123B42;--mist:#E4F3F6;--cream:#FCEAD2;--line:#D3ECF2;--mute:#6b8a90;--card:0 18px 40px -20px rgba(12,94,110,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;min-height:100vh}
+h1,h2,h3,.disp{font-family:'Host Grotesk',Poppins,sans-serif;line-height:1.2}
+.ar{font-family:'Noto Naskh Arabic',serif;direction:rtl}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+nav{display:flex;align-items:center;gap:14px;padding:12px 24px;background:#fffc;min-height:66px}
+nav img{height:40px}nav img+img{height:28px;border-left:1px solid var(--line);padding-left:14px;box-sizing:content-box}
+nav b{font:700 20px 'Host Grotesk',sans-serif;color:var(--sea)}
+main{max-width:860px;margin:0 auto;padding:36px 20px 60px}
+main.exam{max-width:1000px;padding-top:24px}
+h1{font-size:clamp(28px,6vw,40px);letter-spacing:-.5px}h1 span{color:var(--sea)}
+.lead{color:var(--mute);margin:10px 0 24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--card);padding:28px}
+.lbl{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+input[type=text]{width:100%;border:1px solid var(--line);border-radius:999px;padding:12px 20px;text-transform:uppercase}
+.btn{display:inline-block;border-radius:999px;padding:13px 26px;font-weight:600;text-align:center;border:2px solid transparent}
+.sun{background:var(--sun);color:#fff;border-color:var(--sun);box-shadow:0 10px 24px -12px var(--sun)}
+.line{border-color:#9fccd6;color:var(--sea);background:#fff}
+.rg{border-color:var(--sun);color:var(--sun);background:#fff}.rg.on{background:var(--sun);color:#fff}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+.wide{display:block;width:100%;max-width:384px;margin:24px auto 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{border-radius:999px;padding:7px 16px;font-size:14px;background:var(--sea);color:#fff;font-weight:600}
+.mads{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mad{position:relative;text-align:left;border:1px solid var(--line);border-radius:16px;padding:16px 48px 14px 16px;background:#fff}
+.mad h3{font-size:16px;color:var(--deep)}.mad small{color:var(--mute)}
+.mad i{position:absolute;top:14px;right:14px;width:20px;height:20px;border-radius:50%;border:2px solid #b7e0e9;font:700 12px/16px sans-serif;text-align:center;font-style:normal}
+.mad.on{border-color:var(--sea);background:var(--mist)}.mad.on i{border:6px solid var(--sea)}
+.mad:disabled{opacity:.6;cursor:default}.mad:disabled i{background:var(--sea);border-color:var(--sea);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:start}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.row b{color:var(--deep);font-family:'Host Grotesk',sans-serif}.row span{color:var(--mute)}
+#timer{font:700 17px 'Host Grotesk',monospace;font-variant-numeric:tabular-nums;background:var(--mist);color:var(--deep);border-radius:999px;padding:5px 16px;margin-left:auto}
+#timer.warn{background:var(--cream);color:#a65c00}#timer.crit{background:#c0392b;color:#fff}
+.bar{height:8px;border-radius:9px;background:var(--mist);margin:12px 0 26px;overflow:hidden}.bar div{height:100%;border-radius:9px;background:linear-gradient(90deg,var(--sea),var(--sky))}
+.qtext{font-size:21px;line-height:2.1;text-align:right;margin-bottom:20px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px;background:#fff}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--mist);color:var(--sea);font:700 13px/28px Poppins,sans-serif;text-align:center}
+.opt span{font-size:18px;text-align:left}
+.opt.on{border-color:var(--sea);background:var(--mist)}.opt.on b{background:var(--sea);color:#fff}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;margin-top:22px}
+.saved{text-align:center;font-size:12px;color:var(--mute);margin-top:12px}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin:14px 0}
+.nums button{border:1px solid var(--line);border-radius:12px;height:38px;font-size:13px}
+.nums .done{background:var(--sea);border-color:var(--sea);color:#fff}.nums .flag{background:var(--sun);border-color:var(--sun);color:#fff}.nums .cur{box-shadow:0 0 0 2px var(--ink)}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--mute);flex-wrap:wrap;margin-bottom:16px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:4px;border:1px solid var(--line);margin-right:4px}
+#modal{position:fixed;inset:0;background:#0c3a44a6;display:none;place-items:center;padding:16px;z-index:10}
+#mbox{width:100%;max-width:460px;max-height:90vh;overflow:auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stats div{background:var(--mist);border-radius:16px;padding:10px;text-align:center;font-size:13px;color:var(--mute)}
+.stats b{display:block;font:700 22px 'Host Grotesk',sans-serif;color:var(--deep)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+ul,ol{padding-left:20px;font-size:14px}
+.err{color:#c0392b;font-size:14px;text-align:center;margin-top:12px}.judul{text-align:center;color:var(--deep);font-size:17px;margin-bottom:8px}
+.saved.bad{color:#c0392b;font-weight:600}
+.center{text-align:center;max-width:520px;margin:0 auto}
+@media(max-width:800px){.grid,.mads{grid-template-columns:1fr}.card{padding:20px}nav{padding:10px 16px}.nav{grid-template-columns:1fr 1fr}.nav .rg{grid-column:1/-1;order:3}}
+#mbox{max-height:calc(100vh - 32px);overflow-y:auto}
+</style></head><body>
+<nav><img src="https://www.ahlanakademi.id/logo-full.png" alt="Ahlan Akademi" onerror="this.outerHTML='<b>ahlan akademi</b>'"><img src="https://www.ahlanakademi.id/campaign-logo.png" alt="Semua Bisa Mumtaz" onerror="this.remove()"></nav>
+<main id="app"></main>
+<div id="modal"><div class="card" id="mbox" role="dialog" aria-modal="true"></div></div>
+<script>
+const SB_URL='https://ksnuiqfegfhtgtayogsh.supabase.co';
+const SB_KEY='sb_publishable_u9uNPKFP0AJ7Lfc0hRU3Ug_iFr1ixZO'; // kunci publik, aman ada di halaman
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let ME=null,X=null,tick,timer,busy=false;   // ME = data peserta, X = pengerjaan berjalan
+
+async function rpc(fn,body,keepalive){
+  let r;
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),20000);
+  try{r=await fetch(`${SB_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body),keepalive,signal:ctl.signal})}
+  catch(e){throw Object.assign(new Error('Koneksi bermasalah. Cek internetmu lalu coba lagi.'),{net:true})}
+  finally{clearTimeout(t)}
+  const d=await r.json().catch(()=>null);
+  if(!r.ok||!d){const known=d&&d.code==='P0001';throw Object.assign(new Error(known?d.message:'Server sedang bermasalah. Coba lagi sebentar.'),{net:!known})}
+  return d;
+}
+const page=(html,exam)=>{$('#app').className=exam?'exam':'';$('#app').innerHTML=html;scrollTo(0,0)};
+const modal=html=>{$('#mbox').innerHTML=html;$('#modal').style.display='grid'};
+const close=()=>$('#modal').style.display='none';
+const head='<h1>Tryout <span>Ujian Termin 1</span></h1>';
+
+function login(msg){
+  ME=null;store.del('to-kode');
+  page(`${head}<p class="lead">Khusus peserta bimbel Ahlan Akademi. Masukkan kode peserta yang dibagikan di grup, pakai kodemu sendiri ya.</p>
+  <div class="card"><label class="lbl" for="kode">Kode peserta</label><input type="text" id="kode" maxlength="12" autocomplete="off" placeholder="AHL-XXXXXX">
+  <button class="btn sun wide" id="go">Masuk</button><p class="err" role="alert">${esc(msg||'')}</p></div>`);
+  $('#go').onclick=()=>enter($('#kode').value);
+  $('#kode').onkeydown=e=>{if(e.key==='Enter')enter($('#kode').value)};
+}
+async function enter(kode){
+  kode=(kode||'').trim().toUpperCase();if(kode.length<4)return;
+  const b=$('#go');if(b){b.disabled=true;b.textContent='Memuat…'}
+  try{ME={...await rpc('tryout_masuk',{p_kode:kode}),kode};store.set('to-kode',kode)}
+  catch(e){
+    if(!e.net)return login(e.message);
+    page(`<div class="card center"><p>${esc(e.message)}</p><button class="btn sun" id="re">Coba lagi</button></div>`);
+    $('#re').onclick=()=>enter(kode);return;
+  }
+  const run=ME.maddah.find(m=>m.status==='berjalan');
+  run?start(run):pick();
+}
+function pick(){
+  clearInterval(tick);X=null;let sel=null;
+  const info={belum:'Tryout dibuka 15 Desember 2026 pukul 00.00 waktu Kairo.',tutup:'Tryout sudah ditutup.',buka:'Tersedia sampai 20 Desember 2026 pukul 23.59 waktu Kairo.'}[ME.aktif];
+  const can=m=>ME.aktif==='buka'&&m.soal>0&&m.status!=='selesai';
+  const label=m=>m.status==='selesai'?'Sudah dikerjakan':m.status==='berjalan'?'Sedang dikerjakan':m.soal?`${m.soal} soal · ${ME.durasi} menit`:'Soal belum tersedia';
+  page(`${head}<p class="lead">Ahlan, <b>${esc(ME.nama)}</b>! ${info}</p>
+  <div class="card"><span class="lbl">Data kamu</span><div class="chips"><span class="chip">${esc(ME.jurusan)}</span><span class="chip">Tingkat ${ME.tingkat}</span><span class="chip">Termin 1</span></div>
+  <span class="lbl">Pilih satu maddah</span><div class="mads">${ME.maddah.map((m,k)=>`<button class="mad" data-m="${k}" ${can(m)?'':'disabled'}><h3>${esc(m.maddah)}${m.tingkat!==ME.tingkat?` (Tk ${m.tingkat})`:''}</h3><small>${label(m)}</small><i>${m.status==='selesai'?'✓':''}</i></button>`).join('')}</div>
+  <button class="btn sun wide" id="go" disabled>Pilih satu maddah dulu</button>
+  <p class="saved"><button id="out"><u>Bukan kamu? Ganti kode</u></button></p></div>`);
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{sel=ME.maddah[b.dataset.m];document.querySelectorAll('.mad').forEach(x=>x.classList.toggle('on',x===b));$('#go').disabled=false;$('#go').textContent='Mulai tryout →'});
+  $('#go').onclick=()=>rules(sel);
+  $('#out').onclick=()=>login();
+}
+function rules(m){
+  modal(`<h2>Tryout ${esc(m.maddah)}</h2><div class="stats"><div><b>${m.soal}</b>soal</div><div><b>${ME.durasi}</b>menit</div><div><b>1×</b>kesempatan</div></div>
+  <p><b>Sebelum mulai, perhatikan:</b></p>
+  <ol><li>Awali dengan berdoa kepada Allah.</li><li>Soal berupa pilihan ganda dan benar-salah.</li><li>Setiap maddah hanya bisa dikerjakan <b>1 kali</b>, jadi manfaatkan sebaik mungkin.</li><li>Waktu tetap berjalan walau halaman ditutup. Jawaban terkirim otomatis saat waktu habis.</li><li>Kerjakan dengan jujur tanpa melihat catatan, untuk mengukur sejauh mana pemahamanmu.</li><li>Nilai diumumkan setelah periode tryout berakhir.</li><li>5 peserta dengan nilai tertinggi di tiap maddah mendapat voucher diskon bimbel Ahlan Akademi.</li></ol>
+  <div class="two"><button class="btn line" id="no">Kembali</button><button class="btn sun" id="yes">Mulai</button></div>`);
+  $('#no').onclick=close;$('#yes').onclick=()=>{close();start(m)};
+}
+async function start(m){
+  page('<div class="card center"><p>Menyiapkan soal…</p></div>');
+  let d;
+  try{d=await rpc('tryout_mulai',{p_kode:ME.kode,p_tingkat:m.tingkat,p_maddah:m.maddah})}
+  catch(e){
+    page(`<div class="card center"><p>${esc(e.message)}</p><button class="btn sun" id="re">${e.net?'Coba lagi':'Kembali'}</button></div>`);
+    $('#re').onclick=()=>e.net?start(m):enter(ME.kode);return;
+  }
+  const key=`to-${ME.kode}-${m.tingkat}-${m.maddah}`,L=store.get(key);
+  // pakai cadangan di perangkat kalau lebih baru daripada yang ada di server
+  const src=L&&L.rev>d.rev?L:d;
+  X={m,key,soal:d.soal,judul:d.judul,ans:{...src.jawaban},flag:{...src.ragu},rev:src.rev,pindah:L?.pindah||0,i:0,end:Date.now()+d.sisa*1000,state:'ok',done:false};
+  if(src===L)queue(0);
+  clearInterval(tick);tick=setInterval(time,500);draw();
+}
+const body=()=>({p_kode:ME.kode,p_tingkat:X.m.tingkat,p_maddah:X.m.maddah,p_jawaban:X.ans,p_ragu:X.flag,p_rev:X.rev,p_pindah:X.pindah});
+const backup=()=>store.set(X.key,{jawaban:X.ans,ragu:X.flag,rev:X.rev,pindah:X.pindah});
+function change(){X.rev=Math.max(X.rev+1,Date.now());backup();setState('wait');queue(700)}
+function queue(ms){clearTimeout(timer);timer=setTimeout(sync,ms)}
+async function sync(){
+  if(!X||X.done)return;if(busy)return queue(500);
+  busy=true;const cur=X,rev=X.rev;
+  try{
+    const d=await rpc('tryout_simpan',body());
+    if(X!==cur||X.done)return;
+    if(d.selesai)return done(false);
+    X.end=Date.now()+d.sisa*1000;
+    if(X.rev===rev)setState('ok');else queue(300);
+  }catch(e){if(X===cur){setState('bad');queue(5000)}}
+  finally{busy=false}
+}
+const STATE={ok:'✓ Jawaban tersimpan',wait:'Menyimpan…',bad:'Belum terkirim (cek internet). Mencoba lagi…'};
+function setState(s){X.state=s;const e=$('#st');if(e){e.textContent=STATE[s];e.className='saved'+(s==='bad'?' bad':'')}}
+function time(){
+  if(!X||X.done)return;
+  const s=Math.max(0,Math.ceil((X.end-Date.now())/1000)),t=$('#timer');
+  if(t){t.textContent=[s/3600,s/60%60,s%60].map(n=>String(Math.floor(n)).padStart(2,'0')).join(':');t.className=s<=60?'crit':s<=600?'warn':''}
+  if(!s)send(true);
+}
+function draw(){
+  const N=X.soal.length,q=X.soal[X.i],n=Object.keys(X.ans).length;
+  $('#app').className='exam';
+  $('#app').innerHTML=`${X.judul?`<h2 class="ar judul">${esc(X.judul)}</h2>`:''}<div class="grid"><section class="card">
+  <div class="row"><b>Tryout ${esc(X.m.maddah)}</b><div id="timer" role="timer"></div></div>
+  <div class="bar"><div style="width:${(X.i+1)/N*100}%"></div></div>
+  <div class="row" style="margin-bottom:8px"><span>Soal ${X.i+1} dari ${N}</span></div>
+  <p class="ar qtext">${esc(q.q)}</p>
+  <div>${q.o.map(([k,t],p)=>`<button class="opt ${X.ans[q.n]===k?'on':''}" data-a="${k}" aria-pressed="${X.ans[q.n]===k}"><b>${'ABCD'[p]}</b><span class="ar">${esc(t)}</span></button>`).join('')}</div>
+  <div class="nav"><button class="btn line" id="prev" ${X.i?'':'disabled'}>← Sebelumnya</button><button class="btn rg ${X.flag[q.n]?'on':''}" id="fl">⚑ Ragu-ragu</button><button class="btn sun" id="next" ${X.i<N-1?'':'disabled'}>Lanjut →</button></div>
+  <p id="st" class="saved"></p></section>
+  <aside class="card"><div class="row"><b>Daftar soal</b><span>${n}/${N} terjawab</span></div>
+  <div class="nums">${X.soal.map((s,k)=>`<button data-k="${k}" class="${X.flag[s.n]?'flag':s.n in X.ans?'done':''} ${k===X.i?'cur':''}">${k+1}</button>`).join('')}</div>
+  <div class="legend"><span><i style="background:var(--sea)"></i>Dijawab</span><span><i style="background:var(--sun)"></i>Ragu</span><span><i></i>Kosong</span></div>
+  <button class="btn sun" style="width:100%" id="end">Selesai & kirim</button></aside></div>`;
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{X.ans[q.n]=b.dataset.a;change();draw()});
+  document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>go(+b.dataset.k));
+  $('#prev').onclick=()=>go(X.i-1);$('#next').onclick=()=>go(X.i+1);
+  $('#fl').onclick=()=>{X.flag[q.n]?delete X.flag[q.n]:X.flag[q.n]=true;change();draw()};
+  $('#end').onclick=confirmEnd;
+  setState(X.state);time();
+}
+function go(i){X.i=i;draw();scrollTo(0,0)}
+function confirmEnd(){
+  const N=X.soal.length,n=Object.keys(X.ans).length,r=Object.keys(X.flag).length;
+  modal(`<h2>Kirim jawaban sekarang?</h2><div class="stats"><div><b>${n}</b>dijawab</div><div><b>${N-n}</b>kosong</div><div><b>${r}</b>ragu</div></div><p>Setelah dikirim, jawaban tidak bisa diubah.</p><div class="two"><button class="btn line" id="no">Cek lagi</button><button class="btn sun" id="yes">Ya, kirim</button></div>`);
+  $('#no').onclick=close;$('#yes').onclick=()=>send(false);
+}
+async function send(auto){
+  if(!X||X.done)return;
+  X.done=true;clearInterval(tick);clearTimeout(timer);close();
+  const cur=X;
+  page('<div class="card center"><p>Mengirim jawaban…</p></div>');
+  try{await rpc('tryout_kirim',body());if(X===cur)done(auto)}
+  catch(e){
+    page(`<div class="card center"><h2>Jawaban belum terkirim</h2><p>${esc(e.message)}</p><p>Jangan tutup halaman ini.</p><br><button class="btn sun" id="re">Kirim ulang</button></div>`);
+    const again=()=>{if(X===cur){X.done=false;send(auto)}};
+    $('#re').onclick=again;timer=setTimeout(again,8000);
+  }
+}
+function done(auto){
+  const n=Object.keys(X.ans).length,N=X.soal.length;
+  X.done=true;clearInterval(tick);clearTimeout(timer);close();store.del(X.key);
+  page(`<div class="card center"><p style="font-size:52px;color:var(--sea)">✓</p><h2>${auto?'Waktu habis':'Tryout selesai'}</h2>
+  <p>Jazakallahu khairan, <b>${esc(ME.nama)}</b>! Nilai akan diinformasikan oleh tim Ahlan Akademi.</p>
+  <div class="stats" style="grid-template-columns:1fr"><div><b>${n}/${N}</b>soal terjawab</div></div>
+  <button class="btn sun" id="more">Kerjakan maddah lain</button></div>`);
+  $('#more').onclick=()=>enter(ME.kode);
+}
+document.addEventListener('visibilitychange',()=>{
+  if(!X||X.done||document.visibilityState!=='hidden')return;
+  X.pindah++;backup();rpc('tryout_simpan',body(),true).catch(()=>{});
+});
+addEventListener('online',()=>{if(X&&!X.done)queue(0)});
+const saved=store.get('to-kode');
+saved?enter(saved):login();
+</script></body></html>
